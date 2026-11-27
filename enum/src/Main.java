@@ -30,6 +30,7 @@ public class Main {
 
         for (Color c : Color.values()) {
             System.out.println(c);
+            System.out.println(c.getValue());
         }
 
     }
