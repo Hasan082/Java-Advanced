@@ -4,6 +4,7 @@ out/
 !**/src/test/**/out/
 .kotlin
 enum/.gitignore
+.idea
 enum/src/
 enum/.idea/modules.xml
 enum/.idea/vcs.xml
