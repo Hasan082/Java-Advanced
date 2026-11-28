@@ -28,13 +28,13 @@ public class Main {
                 try(Statement stmt = conn.createStatement()){
                     stmt.execute(createSql);
                 }
-                try (PreparedStatement pstmt = conn.prepareStatement(insertSql)){
-                    pstmt.setString(1, "First JDBC Connection test");
-                    int rows  = pstmt.executeUpdate();
+                try (PreparedStatement stmt = conn.prepareStatement(insertSql)){
+                    stmt.setString(1, "First JDBC Connection test");
+                    int rows  = stmt.executeUpdate();
                     System.out.println("Inserted " + rows + " rows into notes table");
                 }
-                try(PreparedStatement pstmt = conn.prepareStatement(selectSql);
-                ResultSet rs = pstmt.executeQuery()){
+                try(PreparedStatement stmt = conn.prepareStatement(selectSql);
+                    ResultSet rs = stmt.executeQuery()){
                     while(rs.next()){
                         System.out.println(rs.getLong("id") + " -> " + rs.getString("title"));
                     }
